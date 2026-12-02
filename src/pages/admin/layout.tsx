@@ -82,14 +82,14 @@ const submit = async (e: FormEvent) => {
 };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-section-alt px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-[#F5FBFF] px-4 py-12">
       <div className="w-full max-w-md">
-        <div className="rounded-2xl border border-border bg-card p-6 md:p-8" style={{ boxShadow: "var(--shadow-elevated)" }}>
+        <div className="rounded-2xl border border-[#DCEAF0] bg-white p-6 md:p-8" style={{ boxShadow: "var(--shadow-elevated)" }}>
           <div className="mb-3 flex justify-end"><button type="button" className="flex size-10 items-center justify-center rounded-lg border border-[#CDE5F0] text-[#087EBD] hover:bg-[#E8F7FD]" onClick={()=>setLang(lang==="vi"?"en":"vi")} aria-label={t("nav.changeLanguage")} title={pick("Switch to Vietnamese","Chuyển sang tiếng Anh")}><Languages className="size-5" /></button></div>
-          <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+          <span className="flex size-12 items-center justify-center rounded-xl bg-[#087EBD] text-white">
             <Lock className="size-5" aria-hidden="true" />
           </span>
-          <h1 className="mt-4 font-heading text-2xl font-semibold text-card-foreground">{t("admin.login.title")}</h1>
+          <h1 className="mt-4 font-heading text-2xl font-semibold text-[#12334A]">{t("admin.login.title")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{t("admin.staffOnlyNote")}</p>
           <form className="mt-6 space-y-4" onSubmit={submit}>
             <Field label={t("admin.login.staffEmail")} htmlFor="admin-email">
@@ -98,7 +98,7 @@ const submit = async (e: FormEvent) => {
             <Field label={t("admin.login.password")} htmlFor="admin-password" error={error || undefined}>
               <Input id="admin-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" placeholder="••••••" />
             </Field>
-            <Button type="submit" size="lg" className="w-full">
+            <Button type="submit" size="lg" className="w-full bg-[#087EBD] text-white hover:bg-[#066B9E]">
               {t("admin.login.submit")}
             </Button>
           </form>
@@ -159,7 +159,7 @@ function AdminShell({ path, onSignOut }: { path: string; onSignOut: () => void }
 
   const brand = (
     <div className="flex h-16 shrink-0 items-center gap-3 border-b border-sidebar-border px-4">
-      <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+      <span className="flex size-9 items-center justify-center rounded-xl bg-[#087EBD] text-white">
         <Building2 className="size-4" aria-hidden="true" />
       </span>
       <div className="leading-tight">
