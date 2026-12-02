@@ -58,20 +58,20 @@ export function PasswordRecoveryPage({ reset }: { reset: boolean }) {
     } catch { setError(pick("Sign-out failed. Please retry.", "Đăng xuất thất bại. Vui lòng thử lại.")); }
     finally { setBusy(false); }
   }
-  return <main className="flex min-h-[70vh] items-center justify-center bg-section-alt px-4 py-12">
-    <section className="w-full max-w-md space-y-5 rounded-2xl border border-border bg-card p-7 shadow-sm">
-      <div className="flex justify-between items-center"><span className="font-heading text-xl font-semibold">DaNest</span><div className="flex gap-2 text-sm"><button type="button" onClick={() => setLang("en")}>EN</button><button type="button" onClick={() => setLang("vi")}>VI</button></div></div>
-      <h1 className="font-heading text-3xl font-semibold">{reset ? pick("Set a new password", "Đặt mật khẩu mới") : pick("Forgot password", "Quên mật khẩu")}</h1>
+  return <main className="danest-public-surface danest-login-page flex min-h-screen items-center justify-center bg-white px-4 py-12">
+    <section className="danest-login-card w-full max-w-md space-y-5 rounded-2xl border border-border bg-white p-7 md:p-8" style={{ boxShadow: "var(--shadow-elevated)" }}>
+      <div className="flex justify-between items-center"><span className="font-heading text-xl font-semibold text-[#172C3D]">DaNest</span><div className="flex gap-3 text-sm font-medium text-[#172C3D]"><button type="button" className="hover:underline focus-visible:underline" onClick={() => setLang("en")}>EN</button><button type="button" className="hover:underline focus-visible:underline" onClick={() => setLang("vi")}>VI</button></div></div>
+      <h1 className="font-heading text-2xl font-semibold text-[#172C3D]">{reset ? pick("Set a new password", "Đặt mật khẩu mới") : pick("Forgot password", "Quên mật khẩu")}</h1>
       {updated ? <p role="status">{pick("Your password has been updated.", "Mật khẩu đã được cập nhật.")}</p> : reset && !recoveryUser ? <p role="status">{waiting ? pick("Checking recovery link…", "Đang kiểm tra liên kết…") : pick("No valid recovery session. Open the link from your email or request a new one.", "Không có phiên khôi phục hợp lệ. Mở liên kết trong email hoặc yêu cầu liên kết mới.")}</p> : <form onSubmit={submit} className="space-y-4">
         {reset ? <>
-          <Field label={pick("New password", "Mật khẩu mới")} htmlFor="new-password"><Input id="new-password" type="password" autoComplete="new-password" minLength={8} required value={password} onChange={e => setPassword(e.target.value)} /></Field>
-          <Field label={pick("Confirm password", "Nhập lại mật khẩu")} htmlFor="confirm-password"><Input id="confirm-password" type="password" autoComplete="new-password" minLength={8} required value={confirm} onChange={e => setConfirm(e.target.value)} /></Field>
-        </> : <Field label="Email" htmlFor="recovery-email"><Input id="recovery-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></Field>}
-        <Button type="submit" disabled={busy || Boolean(message)} className="w-full">{busy ? pick("Please wait…", "Đang xử lý…") : reset ? pick("Update password", "Cập nhật mật khẩu") : pick("Send reset link", "Gửi liên kết đặt lại")}</Button>
+          <Field label={pick("New password", "Mật khẩu mới")} htmlFor="new-password"><Input className="bg-white" id="new-password" type="password" autoComplete="new-password" minLength={8} required value={password} onChange={e => setPassword(e.target.value)} /></Field>
+          <Field label={pick("Confirm password", "Nhập lại mật khẩu")} htmlFor="confirm-password"><Input className="bg-white" id="confirm-password" type="password" autoComplete="new-password" minLength={8} required value={confirm} onChange={e => setConfirm(e.target.value)} /></Field>
+        </> : <Field label="Email" htmlFor="recovery-email"><Input className="bg-white" id="recovery-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></Field>}
+        <Button type="submit" disabled={busy || Boolean(message)} className="w-full bg-[#172C3D] text-white hover:bg-[#27465B]">{busy ? pick("Please wait…", "Đang xử lý…") : reset ? pick("Update password", "Cập nhật mật khẩu") : pick("Send reset link", "Gửi liên kết đặt lại")}</Button>
       </form>}
       {message && <p role="status" className="text-sm">{message}</p>}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      {reset ? <div className="space-y-3"><Button variant="outline" className="w-full" disabled={busy} onClick={() => void leave()}>{pick("Sign out and return to login", "Đăng xuất và quay lại đăng nhập")}</Button>{!recoveryUser && !updated && <Link to="/forgot-password" className="text-link underline">{pick("Request a new link", "Yêu cầu liên kết mới")}</Link>}</div> : <Link to="/login" className="text-link underline">{pick("Back to login", "Quay lại đăng nhập")}</Link>}
+      {reset ? <div className="space-y-3"><Button variant="outline" className="w-full" disabled={busy} onClick={() => void leave()}>{pick("Sign out and return to login", "Đăng xuất và quay lại đăng nhập")}</Button>{!recoveryUser && !updated && <Link to="/forgot-password" className="text-[#176B85] underline underline-offset-2 hover:text-[#172C3D]">{pick("Request a new link", "Yêu cầu liên kết mới")}</Link>}</div> : <Link to="/login" className="text-[#176B85] underline underline-offset-2 hover:text-[#172C3D]">{pick("Back to login", "Quay lại đăng nhập")}</Link>}
     </section>
   </main>;
 }
