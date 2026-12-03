@@ -29,12 +29,16 @@ export async function readHistory(id:string):Promise<InquiryHistory[]> {
   const {data,error}=await supabase.from("inquiry_status_history").select("id,from_status,to_status,changed_at,note").eq("inquiry_id",id).order("changed_at");
   if(error) throw new Error(error.message); return data ?? [];
 }
-export async function createInquiry(sourceId:string,input:{type:Inquiry["type"];message:string;budget:number;duration:number;moveIn:string;occupants:number}):Promise<string> {
-  return listingRpc("danest_create_inquiry",{p_listing_id:await listingUuid(sourceId),p_type:input.type,p_message:input.message,p_budget:input.budget,p_duration_months:input.duration,p_move_in_date:input.moveIn,p_occupant_count:input.occupants,p_preferences:[]});
+export async function createInquiry(sourceId:string,input:{type:Inquiry["type"];message:string;budget:number;duration:number;moveIn:string;occupants:number;viewingAt?:string}):Promise<string> {
+  const args={p_listing_id:await listingUuid(sourceId),p_type:input.type,p_message:input.message,p_budget:input.budget,p_duration_months:input.duration,p_move_in_date:input.moveIn,p_occupant_count:input.occupants,p_preferences:[]};
+  if(input.type==="viewing-request"&&input.viewingAt) {
+    return listingRpc("danest_create_inquiry_with_viewing_10b",{...args,p_viewing_at:input.viewingAt});
+  }
+  return listingRpc("danest_create_inquiry",args);
 }
 export const sendInquiryMessage=(id:string,message:string)=>listingRpc("danest_send_inquiry_message",{p_inquiry_id:id,p_message:message});
 export const proposeViewing=(id:string,date:string)=>listingRpc("danest_propose_viewing",{p_inquiry_id:id,p_proposed_at:date});
-export const confirmViewing=(id:string,date:string)=>listingRpc("danest_confirm_viewing",{p_inquiry_id:id,p_expected_at:date});
+export const confirmViewing=(id:string,date:string,initial=false)=>initial?listingRpc("danest_confirm_initial_viewing_10b",{p_inquiry_id:id,p_expected_at:date}):listingRpc("danest_confirm_viewing",{p_inquiry_id:id,p_expected_at:date});
 export const closeInquiry=(id:string,status:"rented"|"not_proceeding")=>listingRpc("danest_close_inquiry",{p_inquiry_id:id,p_status:status});
 export const getInquiryContact=async(id:string):Promise<InquiryContact>=>listingRpc("danest_get_inquiry_contact",{p_inquiry_id:id});
 
