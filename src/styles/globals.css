@@ -1269,3 +1269,31 @@ body { background:#FFFFFF; }
 .danest-admin-reports .danest-report-list button.text-destructive{color:#B93E47!important}
 .danest-admin-reports .danest-report-list button.text-destructive:hover{border-color:#EAB8BD!important;background:#FFF2F2!important;color:#A92934!important}
 @media(min-width:768px){.danest-about-page .danest-about-supporting{font-size:15px!important}}
+
+/* DaNest AI Matching: isolated navy / white theme, without changing other pages. */
+.danest-ai-theme {
+  --background: #FFFFFF;
+  --foreground: #172C3D;
+  --card: #FFFFFF;
+  --card-foreground: #172C3D;
+  --popover: #FFFFFF;
+  --popover-foreground: #172C3D;
+  --muted: #F1F6F9;
+  --muted-foreground: #607587;
+  --section-alt: #F5F9FC;
+  --border: #DCE7EE;
+  --input: #DCE7EE;
+  --accent: #E8F4FB;
+  --accent-foreground: #172C3D;
+  --primary: #087EBD;
+  --primary-foreground: #FFFFFF;
+  --ring: #087EBD;
+  --link: #087EBD;
+  background-color: #FFFFFF;
+  color: #172C3D;
+}
+.danest-ai-theme [class*="bg-card"] { background-color: #FFFFFF; }
+.danest-ai-theme [class*="bg-section-alt"] { background-color: #F5F9FC; }
+.danest-ai-theme input,
+.danest-ai-theme textarea,
+.danest-ai-theme select { background-color: #FFFFFF; }
